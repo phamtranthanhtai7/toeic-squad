@@ -256,6 +256,18 @@ export function isValidSubType(part: WritingPart, subType: string): boolean {
   return Boolean(WRITING_PARTS[part]?.subTypes.some((s) => s.id === subType));
 }
 
+const LEGACY_STARTER_SVG_TO_JPG: Record<string, string> = {
+  "/writing/part1-presentation.svg": "/writing/part1-presentation.jpg",
+  "/writing/part1-lobby.svg": "/writing/part1-lobby.jpg",
+  "/writing/part1-conference.svg": "/writing/part1-conference.jpg",
+  "/writing/part1-review.svg": "/writing/part1-review.jpg",
+};
+
+export function resolveWritingImageUrl(url: string | null): string | null {
+  if (!url) return null;
+  return LEGACY_STARTER_SVG_TO_JPG[url] ?? url;
+}
+
 export function countWords(text: string): number {
   const trimmed = text.trim();
   if (!trimmed) return 0;

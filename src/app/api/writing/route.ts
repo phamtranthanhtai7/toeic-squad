@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { execute, query } from "@/lib/db";
 import type { WritingPart, WritingPrompt } from "@/lib/types";
-import { WRITING_PARTS } from "@/lib/writing";
+import { resolveWritingImageUrl, WRITING_PARTS } from "@/lib/writing";
 
 interface RawWritingPromptRow {
   id: number;
@@ -95,7 +95,7 @@ export async function GET(request: Request) {
       prompt_body: r.prompt_body,
       keywords: parseJsonArray(r.keywords_json),
       directions: parseJsonArray(r.directions_json),
-      image_url: r.image_url,
+      image_url: resolveWritingImageUrl(r.image_url),
       time_limit_minutes: Number(r.time_limit_minutes),
       min_words: Number(r.min_words),
       sample_answer: r.sample_answer,

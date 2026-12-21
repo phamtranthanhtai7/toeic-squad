@@ -7,6 +7,7 @@ import type {
   WritingReview,
   WritingSubmission,
 } from "@/lib/types";
+import { resolveWritingImageUrl } from "@/lib/writing";
 
 interface RawPromptRow {
   id: number;
@@ -100,7 +101,7 @@ export async function GET(
       prompt_body: row.prompt_body,
       keywords: parseArray(row.keywords_json),
       directions: parseArray(row.directions_json),
-      image_url: row.image_url,
+      image_url: resolveWritingImageUrl(row.image_url),
       time_limit_minutes: Number(row.time_limit_minutes),
       min_words: Number(row.min_words),
       sample_answer: row.sample_answer,

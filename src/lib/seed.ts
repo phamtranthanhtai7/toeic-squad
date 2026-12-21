@@ -354,7 +354,7 @@ export function seedWritingPrompts(
         "Scene: A woman stands in front of a bar-chart screen and points at the data while two colleagues listen at a table.",
       keywords: ["woman", "present"],
       directions: [],
-      image_url: "/writing/part1-presentation.svg",
+      image_url: "/writing/part1-presentation.jpg",
       time_limit_minutes: 2,
       min_words: 5,
       sample_answer:
@@ -371,7 +371,7 @@ export function seedWritingPrompts(
         "Scene: A man sits on a lobby bench holding a folder right beside a tall potted plant.",
       keywords: ["sit", "next to"],
       directions: [],
-      image_url: "/writing/part1-lobby.svg",
+      image_url: "/writing/part1-lobby.jpg",
       time_limit_minutes: 2,
       min_words: 5,
       sample_answer:
@@ -388,7 +388,7 @@ export function seedWritingPrompts(
         "Scene: Several unoccupied office chairs are arranged neatly around a long wooden conference table with notebooks on top.",
       keywords: ["empty", "chair"],
       directions: [],
-      image_url: "/writing/part1-conference.svg",
+      image_url: "/writing/part1-conference.jpg",
       time_limit_minutes: 2,
       min_words: 5,
       sample_answer:
@@ -405,7 +405,7 @@ export function seedWritingPrompts(
         "Scene: Two colleagues sit across a shared desk looking over paper documents with a laptop and a hot mug of coffee on the table.",
       keywords: ["while", "review"],
       directions: [],
-      image_url: "/writing/part1-review.svg",
+      image_url: "/writing/part1-review.jpg",
       time_limit_minutes: 2,
       min_words: 6,
       sample_answer:
