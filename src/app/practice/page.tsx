@@ -3,7 +3,14 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BookOpen, Clock, Headphones, Sparkles } from "lucide-react";
+import {
+  AlertTriangle,
+  BookOpen,
+  Clock,
+  ExternalLink,
+  Headphones,
+  Sparkles,
+} from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import type { PracticeSetSummary, User } from "@/lib/types";
 
@@ -74,6 +81,52 @@ export default function PracticeListPage() {
             ))}
           </div>
         </div>
+
+        {/* External Test Hub Banner */}
+        <section className="flex flex-col justify-between gap-4 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 via-white to-orange-50/60 p-4 shadow-xs sm:flex-row sm:items-center">
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-sm font-bold text-slate-900">
+                External Test Hub
+              </h2>
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
+                <AlertTriangle className="h-3 w-3" /> Sign in with Google, take
+                care of the ads
+              </span>
+            </div>
+            <p className="text-xs text-slate-600">
+              Opens external TOEIC mock tests in a new tab (progress is tracked
+              on the external site).
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href="https://zenlishtoeic.vn/stm-quizzes/test-2-2026/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-amber-300 hover:bg-amber-50"
+            >
+              Test 2 (2026) <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="https://zenlishtoeic.vn/stm-quizzes/test-6-2026/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-amber-300 hover:bg-amber-50"
+            >
+              Test 6 (2026) <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="https://zenlishtoeic.vn/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-amber-700"
+            >
+              Open Hub <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </section>
 
         {filtered.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">

@@ -9,6 +9,7 @@ import {
   BookOpen,
   BookmarkCheck,
   CheckCircle2,
+  ExternalLink,
   Flame,
   Headphones,
   Layers,
@@ -128,6 +129,15 @@ export default function DashboardPage() {
             >
               <Layers className="h-4 w-4" /> Review Vocab ({personal.dueVocab})
             </Link>
+            <a
+              href="https://zenlishtoeic.vn/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Sign in with Google, take care of the ads"
+              className="inline-flex items-center gap-2 rounded-xl bg-amber-400/20 px-4 py-2.5 text-sm font-semibold text-amber-100 ring-1 ring-amber-200/40 transition hover:bg-amber-400/30"
+            >
+              <ExternalLink className="h-4 w-4" /> External Test Hub
+            </a>
           </div>
         </section>
 
