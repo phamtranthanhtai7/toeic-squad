@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  BookMarked,
   CheckCircle2,
   Clock,
   FileText,
@@ -14,6 +15,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { WritingStructuresRef } from "@/components/WritingStructuresRef";
 import type { User, WritingPart, WritingPrompt } from "@/lib/types";
 import { getSubTypeLabel, WRITING_PARTS } from "@/lib/writing";
 
@@ -21,6 +23,9 @@ export default function WritingListPage() {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   const [prompts, setPrompts] = useState<WritingPrompt[]>([]);
+  const [activeTab, setActiveTab] = useState<"practice" | "structures">(
+    "practice"
+  );
   const [partFilter, setPartFilter] = useState<"all" | WritingPart>("all");
   const [subTypeFilter, setSubTypeFilter] = useState<string>("all");
   const [loading, setLoading] = useState(true);
@@ -67,6 +72,12 @@ export default function WritingListPage() {
   function handleSelectPart(next: "all" | WritingPart) {
     setPartFilter(next);
     setSubTypeFilter("all");
+  }
+
+  function handlePracticeFromRef(part: WritingPart, subType: string) {
+    setPartFilter(part);
+    setSubTypeFilter(subType);
+    setActiveTab("practice");
   }
 
   if (loading || !user) {
@@ -121,6 +132,38 @@ export default function WritingListPage() {
           </div>
         </div>
 
+        {/* Primary View Tabs: Practice Prompts vs. Structures & Templates Reference */}
+        <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
+          <button
+            type="button"
+            onClick={() => setActiveTab("practice")}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
+              activeTab === "practice"
+                ? "bg-indigo-600 text-white shadow-xs"
+                : "bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100"
+            }`}
+          >
+            <PenTool className="h-4 w-4" />
+            Practice Prompts ({stats.total})
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("structures")}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
+              activeTab === "structures"
+                ? "bg-indigo-600 text-white shadow-xs"
+                : "bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100"
+            }`}
+          >
+            <BookMarked className="h-4 w-4" />
+            Structures & Templates Reference
+          </button>
+        </div>
+
+        {activeTab === "structures" ? (
+          <WritingStructuresRef onPracticeType={handlePracticeFromRef} />
+        ) : (
+          <>
         {/* Part Filter Tabs */}
         <div className="grid gap-3 md:grid-cols-4">
           <button
@@ -382,6 +425,8 @@ export default function WritingListPage() {
               );
             })}
           </div>
+        )}
+          </>
         )}
       </main>
     </div>

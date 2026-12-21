@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import {
   ArrowLeft,
+  BookMarked,
   BookOpen,
   Check,
   CheckCircle2,
@@ -32,6 +33,7 @@ import {
   runAutoChecks,
   WRITING_PARTS,
 } from "@/lib/writing";
+import { getSubTypeGuide } from "@/lib/writing-structures";
 
 function formatClock(totalSec: number): string {
   const safe = Math.max(0, totalSec);
@@ -71,6 +73,7 @@ export default function WritingDetailPage() {
   // Panels
   const [showSample, setShowSample] = useState(false);
   const [showTips, setShowTips] = useState(true);
+  const [showStructure, setShowStructure] = useState(false);
   const [showRubric, setShowRubric] = useState(false);
   const [subTab, setSubTab] = useState<"mine" | "group">("mine");
 
@@ -161,6 +164,7 @@ export default function WritingDetailPage() {
     if (nextMode === "timed") {
       setShowSample(false);
       setShowTips(false);
+      setShowStructure(false);
       setTimerRunning(true);
     }
   }
@@ -264,6 +268,7 @@ export default function WritingDetailPage() {
   }
 
   const partMeta = WRITING_PARTS[prompt.part];
+  const structureGuide = getSubTypeGuide(prompt.part, prompt.sub_type);
   const visibleSubmissions =
     subTab === "mine" ? mySubmissions : submissions;
 
@@ -481,6 +486,52 @@ export default function WritingDetailPage() {
                 </div>
               )}
             </section>
+
+            {/* Structure & Formula Quick Reference */}
+            {structureGuide && (
+              <section className="rounded-2xl border border-indigo-200 bg-indigo-50/50 p-4">
+                <button
+                  type="button"
+                  onClick={() => setShowStructure((s) => !s)}
+                  className="flex w-full items-center justify-between text-left text-xs font-bold text-indigo-900"
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    <BookMarked className="h-4 w-4 text-indigo-600" />
+                    Structure & Frames ({structureGuide.label})
+                  </span>
+                  <span className="text-indigo-700">
+                    {showStructure ? "Hide" : "Show"}
+                  </span>
+                </button>
+                {showStructure && (
+                  <div className="mt-3 space-y-2.5 text-xs">
+                    {structureGuide.structures.map((st) => (
+                      <div
+                        key={st.step}
+                        className="rounded-xl border border-indigo-100 bg-white p-2.5"
+                      >
+                        <div className="font-bold text-slate-800">
+                          {st.step}
+                        </div>
+                        <div className="mt-0.5 font-mono text-[11px] text-indigo-800">
+                          {st.formula}
+                        </div>
+                      </div>
+                    ))}
+                    <div className="rounded-xl bg-white p-2.5">
+                      <div className="font-bold text-slate-700">
+                        Useful Frames
+                      </div>
+                      <ul className="mt-1 space-y-1 text-[11px] text-slate-600">
+                        {structureGuide.usefulPhrases.map((phrase) => (
+                          <li key={phrase}>• {phrase}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
+              </section>
+            )}
 
             {/* Writing Tips */}
             {prompt.tips && (
